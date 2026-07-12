@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible software defect.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping improve QuantumForge. Remove private data from logs before posting.
+  - type: input
+    id: version
+    attributes:
+      label: QuantumForge version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows native, Windows WSL2, Ubuntu/Linux, macOS, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include exact commands, inputs, and the smallest example that fails.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed output
+      description: Paste the error and qforge doctor output.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed secrets, private paths, and unpublished scientific data.
+          required: true
+        - label: I searched existing issues.
+          required: true

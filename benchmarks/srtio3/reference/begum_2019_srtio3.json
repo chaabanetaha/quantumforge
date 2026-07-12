@@ -1,0 +1,22 @@
+{
+  "citation": "V. Begum, M. E. Gruner, and R. Pentcheva, Physical Review Materials 3, 065004 (2019)",
+  "doi": "10.1103/PhysRevMaterials.3.065004",
+  "arxiv": "1906.02550",
+  "material": "cubic SrTiO3",
+  "space_group": "Pm-3m",
+  "reference_method": {
+    "code": "VASP",
+    "formalism": "PAW",
+    "plane_wave_cutoff_eV": 650,
+    "k_mesh": [11, 11, 11],
+    "cell_atoms": 5,
+    "valence_electrons": 40
+  },
+  "values": {
+    "PBE96": {"a0_A": 3.938, "bulk_modulus_GPa": 167, "indirect_gap_eV": 1.81, "direct_gap_eV": 2.18},
+    "PBEsol": {"a0_A": 3.896, "bulk_modulus_GPa": 185, "indirect_gap_eV": 1.83, "direct_gap_eV": 2.19},
+    "SCAN": {"a0_A": 3.901, "bulk_modulus_GPa": 192, "indirect_gap_eV": 2.26, "direct_gap_eV": 2.64},
+    "HSE06": {"a0_A": 3.896, "bulk_modulus_GPa": 191, "indirect_gap_eV": 3.35, "direct_gap_eV": 3.73},
+    "experiment": {"a0_A": 3.905, "bulk_modulus_GPa": 179, "indirect_gap_eV": 3.25, "direct_gap_eV": 3.75}
+  }
+}

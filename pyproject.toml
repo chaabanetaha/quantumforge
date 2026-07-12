@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantumforge-laptop"
+version = "1.0.0"
+description = "Open-source laptop-first computational physics platform with auditable workflows, scientific provenance, and optional research backends"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = "GPL-3.0-or-later"
+authors = [{name = "Taha Chaabane"}]
+keywords = ["computational physics", "materials science", "DFT", "Monte Carlo", "education"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
+  "matplotlib>=3.8,<4",
+  "PyYAML>=6.0,<7",
+  "typer>=0.12,<1",
+  "rich>=13.7,<16",
+  "threadpoolctl>=3.5,<4",
+]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.40,<2"]
+chemistry = ["pyscf>=2.8,<4"]
+atoms = ["ase>=3.23,<4"]
+perovskite = ["ase>=3.29,<4", "gpaw>=26.7,<27"]
+magnetism = ["ase>=3.29,<4", "gpaw>=26.7,<27"]
+dev = ["pytest>=8.0,<10", "ruff>=0.9,<1", "build>=1.2,<2", "twine>=5,<7"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
+diagnostics = []
+
+[project.scripts]
+qforge = "quantumforge.cli:app"
+qforge-ui = "quantumforge.launcher:main"
+
+[tool.setuptools.packages.find]
+include = ["quantumforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.package-data]
+quantumforge = ["ui/assets/*.png", "data/benchmarks/*.cif", "data/benchmarks/*.xyz"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.per-file-ignores]
+"quantumforge/ui/app.py" = ["E402"]

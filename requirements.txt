@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+PyYAML>=6.0
+typer>=0.12
+rich>=13.7
+threadpoolctl>=3.5

@@ -1,0 +1,16 @@
+dimension: 3
+lattice: simple_hexagonal
+size_xy: 10
+size_z: 8
+j_xy_meV: 5.0
+j_z_meV: 9.7
+uniaxial_anisotropy_meV: 0.05
+field_z_meV: 0.0
+t_min_K: 100
+t_max_K: 700
+t_points: 31
+equilibration_sweeps: 300
+measurement_sweeps: 600
+sample_every: 3
+seed: 20260711
+initial_state: ferromagnetic

@@ -1,0 +1,7 @@
+lattice_size: 20
+t_min: 1.5
+t_max: 3.3
+t_points: 15
+equilibration_sweeps: 100
+measurement_sweeps: 180
+seed: 2026

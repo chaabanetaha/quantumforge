@@ -1,0 +1,150 @@
+{
+  "source": "examples/materials/SrTiO3.cif",
+  "format": "cif",
+  "parser": "quantumforge-cif",
+  "symbols": [
+    "Sr",
+    "Ti",
+    "O",
+    "O",
+    "O"
+  ],
+  "positions_angstrom": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.9525000000000003,
+      1.9525000000000001,
+      1.9525
+    ],
+    [
+      1.9525000000000001,
+      1.9525,
+      0.0
+    ],
+    [
+      1.9525000000000001,
+      1.1955614376676035e-16,
+      1.9525
+    ],
+    [
+      2.391122875335207e-16,
+      1.9525000000000001,
+      1.9525
+    ]
+  ],
+  "cell_angstrom": [
+    [
+      3.905,
+      0.0,
+      0.0
+    ],
+    [
+      2.391122875335207e-16,
+      3.905,
+      0.0
+    ],
+    [
+      2.391122875335207e-16,
+      2.391122875335207e-16,
+      3.905
+    ]
+  ],
+  "fractional_positions": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.5,
+      0.5
+    ],
+    [
+      0.5,
+      0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.0,
+      0.5
+    ],
+    [
+      0.0,
+      0.5,
+      0.5
+    ]
+  ],
+  "pbc": [
+    true,
+    true,
+    true
+  ],
+  "space_group": "P m -3 m",
+  "occupancies": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "warnings": [
+    "No explicit symmetry-operation loop was found; atom sites were treated as a full unit cell."
+  ],
+  "inspection": {
+    "formula": "SrTiO3",
+    "reduced_formula": "SrTiO3",
+    "composition": {
+      "O": 3,
+      "Sr": 1,
+      "Ti": 1
+    },
+    "atom_count": 5,
+    "periodic_dimensions": 3,
+    "dimensionality_label": "3D periodic crystal",
+    "cell_volume_angstrom3": 59.54744262499999,
+    "minimum_distance_angstrom": 1.9524999999999995,
+    "likely_magnetic": false,
+    "magnetic_elements": [
+      "Ti"
+    ],
+    "correlated_elements": [
+      "Ti"
+    ],
+    "soc_recommended": false,
+    "soc_elements": [],
+    "material_family_hints": [
+      "ABO3 perovskite candidate",
+      "correlated-electron candidate"
+    ],
+    "electron_count_neutral": 84,
+    "estimated_kmesh": [
+      7,
+      7,
+      7
+    ],
+    "laptop_profile": "tiny",
+    "laptop_feasible": true,
+    "backend_recommendation": "GPAW + ASE",
+    "validation_errors": [],
+    "validation_warnings": [
+      "No explicit symmetry-operation loop was found; atom sites were treated as a full unit cell.",
+      "Metallic versus insulating character cannot be determined reliably from composition; run a pilot ground state and DOS."
+    ],
+    "review_required": [
+      "Possible open-shell elements are present; confirm oxidation states before enabling spin polarization.",
+      "Do not choose Hubbard U automatically; justify and scan any DFT+U values."
+    ],
+    "confidence": {
+      "structure_parse": 0.9,
+      "dimensionality": 0.9,
+      "magnetism_hint": 0.45,
+      "electronic_character": 0.1
+    }
+  }
+}

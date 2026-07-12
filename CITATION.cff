@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use QuantumForge, cite the software release and the scientific backends used for your calculation."
+title: "QuantumForge"
+type: software
+authors:
+  - family-names: Chaabane
+    given-names: Taha
+version: 1.0.0
+date-released: 2026-07-12
+license: GPL-3.0-or-later
+abstract: "An open-source laptop-first computational physics and materials-science platform with durable workflows, explicit scientific classifications, auditable provenance, and optional research backends."

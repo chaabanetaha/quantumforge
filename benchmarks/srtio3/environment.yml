@@ -1,0 +1,15 @@
+name: quantumforge-sto
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - matplotlib
+  - ase>=3.29
+  - gpaw>=26.7
+  - libxc
+  - openblas
+  - pip
+  - pip:
+      - quantumforge-laptop

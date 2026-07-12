@@ -1,0 +1,25 @@
+site_name: QuantumForge
+site_description: Laptop-first computational physics with auditable scientific workflows
+repo_name: quantumforge
+nav:
+  - Home: index.md
+  - Scientific contract: SCIENTIFIC_CONTRACT.md
+  - Architecture: ARCHITECTURE.md
+  - Public API: PUBLIC_API.md
+  - Workflow engine: WORKFLOW_ENGINE.md
+  - Study planner: STUDY_PLANNER.md
+  - Material Studio: MATERIAL_STUDIO.md
+  - Backend preflight: BACKEND_PREFLIGHT.md
+  - Benchmark policy: BENCHMARK_POLICY.md
+  - Releasing: RELEASING.md
+  - Publishing checklist: PUBLISHING_CHECKLIST.md
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
+strict: true

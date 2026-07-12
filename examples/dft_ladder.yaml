@@ -1,0 +1,9 @@
+separation: 2.8
+width: 0.9
+grid_points: 1000
+x_extent: 8.0
+gga_mu: 0.22
+meta_alpha: 0.06
+hybrid_fraction: 0.25
+hubbard_u: 4.0
+orbital_occupancy: 0.8

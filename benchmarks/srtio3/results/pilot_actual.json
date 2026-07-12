@@ -1,0 +1,45 @@
+{
+  "status": "computed",
+  "scientific_label": "underconverged pilot",
+  "material": "cubic SrTiO3",
+  "space_group": "Pm-3m (No. 221)",
+  "lattice_constant_A": 3.905,
+  "xc": "PBE",
+  "profile": {
+    "name": "pilot",
+    "mode": "lcao",
+    "basis": "sz(dzp)",
+    "h": 0.35,
+    "cutoff_ev": null,
+    "kpts": [
+      2,
+      2,
+      2
+    ],
+    "energy_tolerance": 0.001,
+    "density_tolerance": 0.01,
+    "eigenstate_tolerance": 0.0001,
+    "smearing_ev": 0.1,
+    "description": "Execution smoke test only; intentionally underconverged and not publishable."
+  },
+  "total_energy_eV_per_cell": -26.557506932504406,
+  "indirect_gap_eV": 1.0526955065550778,
+  "direct_gap_eV": 1.424053220694459,
+  "indirect_transition": {
+    "vbm": "(0, np.int64(3), np.int64(19))",
+    "cbm": "(0, np.int64(0), np.int64(20))"
+  },
+  "direct_transition": {
+    "vbm": "(0, np.int64(0), np.int64(19))",
+    "cbm": "(0, np.int64(0), np.int64(20))"
+  },
+  "wall_time_s": 5.92720817899999,
+  "max_rss_mb": 153.4921875,
+  "software": {
+    "python": "3.13.5",
+    "ase": "3.29.0",
+    "gpaw": "26.7.0",
+    "platform": "Linux-4.4.0-x86_64-with-glibc2.41"
+  },
+  "warning": "Execution smoke test only; intentionally underconverged and not publishable."
+}

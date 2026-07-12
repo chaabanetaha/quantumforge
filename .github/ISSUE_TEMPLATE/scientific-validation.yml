@@ -1,0 +1,31 @@
+name: Scientific validation report
+about: Report a benchmark discrepancy or propose a new reference case.
+title: "[Validation]: "
+labels: [scientific-validation]
+body:
+  - type: input
+    id: benchmark
+    attributes:
+      label: Benchmark or material
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and numerical settings
+      description: Backend, functional/model, basis, mesh, convergence thresholds, and software versions.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link or attach raw outputs, run manifests, and references.
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: Observed discrepancy
+    validations:
+      required: true

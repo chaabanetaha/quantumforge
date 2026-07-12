@@ -1,0 +1,8 @@
+epsilon_a: -1.2
+epsilon_b: 1.0
+concentration_a: 0.7
+hopping: 1.0
+eta: 0.06
+energy_min: -4.0
+energy_max: 4.0
+energy_points: 220

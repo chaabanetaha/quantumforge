@@ -1,0 +1,7 @@
+method,status,lattice_constant_A,indirect_gap_eV,direct_gap_eV,wall_time_s,max_rss_mb
+QuantumForge GPAW pilot,underconverged,3.905,1.0526955066,1.4240532207,5.927208179,153.4921875
+Literature PBE96,converged reference,3.938,1.81,2.18,,
+Literature PBEsol,converged reference,3.896,1.83,2.19,,
+Literature SCAN,converged reference,3.901,2.26,2.64,,
+Literature HSE06,converged reference,3.896,3.35,3.73,,
+Experiment,experimental reference,3.905,3.25,3.75,,

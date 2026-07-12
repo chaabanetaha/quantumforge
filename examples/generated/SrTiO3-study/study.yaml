@@ -1,0 +1,265 @@
+schema_version: '1.0'
+study_id: srtio3-360daadab0
+created_by: QuantumForge 0.5.0
+source_structure: examples/materials/SrTiO3.cif
+goal: auto
+profile: laptop
+inspection:
+  formula: SrTiO3
+  reduced_formula: SrTiO3
+  composition:
+    O: 3
+    Sr: 1
+    Ti: 1
+  atom_count: 5
+  periodic_dimensions: 3
+  dimensionality_label: 3D periodic crystal
+  cell_volume_angstrom3: 59.54744262499999
+  minimum_distance_angstrom: 1.9524999999999995
+  likely_magnetic: false
+  magnetic_elements:
+  - Ti
+  correlated_elements:
+  - Ti
+  soc_recommended: false
+  soc_elements: []
+  material_family_hints:
+  - ABO3 perovskite candidate
+  - correlated-electron candidate
+  electron_count_neutral: 84
+  estimated_kmesh:
+  - 7
+  - 7
+  - 7
+  laptop_profile: tiny
+  laptop_feasible: true
+  backend_recommendation: GPAW + ASE
+  validation_errors: []
+  validation_warnings:
+  - No explicit symmetry-operation loop was found; atom sites were treated as a full
+    unit cell.
+  - Metallic versus insulating character cannot be determined reliably from composition;
+    run a pilot ground state and DOS.
+  review_required:
+  - Possible open-shell elements are present; confirm oxidation states before enabling
+    spin polarization.
+  - Do not choose Hubbard U automatically; justify and scan any DFT+U values.
+  confidence:
+    structure_parse: 0.9
+    dimensionality: 0.9
+    magnetism_hint: 0.45
+    electronic_character: 0.1
+assumptions:
+- PBE is a starting functional, not a universal accuracy guarantee.
+- The first calculation classifies metallicity; composition alone does not.
+- All publication claims require numerical convergence and comparison with experiment
+  or literature.
+- Automatic decisions are starting hypotheses; review gates remain authoritative.
+workflow:
+- id: validate_structure
+  title: Validate and standardize the structure
+  purpose: Check cell, coordinates, overlaps, occupancies, composition, and dimensionality
+    before expensive calculations.
+  backend: QuantumForge core
+  dependencies: []
+  parameters:
+    source: examples/materials/SrTiO3.cif
+    parser: quantumforge-cif
+    space_group_reported: P m -3 m
+  outputs:
+  - inspection.json
+  - standardized_structure.cif
+  validation:
+  - no validation errors
+  - minimum distance is physically plausible
+  - occupancies are explicitly resolved
+  execution: planned
+  review_gate: Resolve every item in inspection.review_required before publication.
+- id: pilot_ground_state
+  title: Run a low-cost ground-state classification
+  purpose: Determine whether the material is metallic, insulating, magnetic, or electronically
+    unstable before selecting downstream tasks.
+  backend: GPAW + ASE
+  dependencies:
+  - validate_structure
+  parameters:
+    representation: LCAO
+    basis: dzp
+    xc: PBE
+    kmesh:
+    - 7
+    - 7
+    - 7
+    spin_polarized: false
+    initial_magmoms_muB: REVIEW if spin-polarized
+    smearing_eV: 0.1
+  outputs:
+  - pilot.gpw
+  - pilot_summary.json
+  - pilot_dos.csv
+  validation:
+  - SCF converged
+  - electron count consistent
+  - magnetic solutions compared when applicable
+  execution: planned
+  review_gate: null
+- id: numerical_convergence
+  title: Converge basis, k-points, and smearing
+  purpose: Separate numerical error from functional error.
+  backend: GPAW + ASE
+  dependencies:
+  - pilot_ground_state
+  parameters:
+    kmesh_sequence:
+    - - 5
+      - 5
+      - 5
+    - - 7
+      - 7
+      - 7
+    - - 9
+      - 9
+      - 9
+    representations:
+    - LCAO-sz(dzp)
+    - LCAO-dzp
+    smearing_eV:
+    - 0.05
+    - 0.1
+    - 0.2
+    energy_threshold_meV_atom: 2.0
+  outputs:
+  - convergence.csv
+  - convergence.png
+  - selected_numerics.yaml
+  validation:
+  - energy converged
+  - forces converged
+  - gap or Fermi-level DOS converged
+  execution: planned
+  review_gate: null
+- id: relax_structure
+  title: Relax internal coordinates and, when justified, the cell
+  purpose: Remove large residual forces while preserving the intended phase and symmetry
+    comparison.
+  backend: GPAW + ASE
+  dependencies:
+  - numerical_convergence
+  parameters:
+    force_threshold_eV_A: 0.03
+    cell_relaxation: REVIEW
+    symmetry_constraint: REVIEW
+  outputs:
+  - relaxed.cif
+  - relaxation.log
+  validation:
+  - forces below threshold
+  - stress reported
+  - phase identity retained or transition documented
+  execution: planned
+  review_gate: Choose fixed-cell versus variable-cell relaxation based on the scientific
+    question.
+- id: production_ground_state
+  title: Calculate the production ground state
+  purpose: Create the wavefunction-preserving restart used by all downstream analyses.
+  backend: GPAW + ASE
+  dependencies:
+  - relax_structure
+  parameters:
+    xc: PBE
+    save_wavefunctions: true
+    kmesh:
+    - 7
+    - 7
+    - 7
+  outputs:
+  - ground_state.gpw
+  - ground_state.json
+  validation:
+  - SCF convergence tighter than pilot
+  - restart reproducible
+  - total magnetic moment recorded
+  execution: planned
+  review_gate: null
+- id: dos_pdos
+  title: Calculate total and projected density of states
+  purpose: Resolve orbital contributions and classify the states at the band edges
+    or Fermi level.
+  backend: GPAW + ASE
+  dependencies:
+  - production_ground_state
+  parameters:
+    dense_kmesh_scale: 1.5
+    broadening_eV: 0.08
+    projections: all chemically relevant shells
+  outputs:
+  - dos.csv
+  - pdos.csv
+  - dos_pdos.png
+  validation:
+  - DOS normalization checked
+  - projection sum interpreted as approximate
+  execution: planned
+  review_gate: null
+- id: band_structure
+  title: Calculate a symmetry-aware band structure
+  purpose: Locate extrema and analyze dispersion along a standardized reciprocal-space
+    path.
+  backend: GPAW + ASE
+  dependencies:
+  - production_ground_state
+  parameters:
+    path: auto from standardized cell
+    fixed_density: true
+  outputs:
+  - bands.csv
+  - band_structure.png
+  validation:
+  - path labels verified
+  - metal/gap classification agrees with DOS
+  execution: planned
+  review_gate: null
+- id: lattice_stability
+  title: Assess lattice stability
+  purpose: Check whether the relaxed phase is dynamically stable and identify soft
+    structural modes.
+  backend: ASE phonons + selected backend
+  dependencies:
+  - production_ground_state
+  parameters:
+    supercell: REVIEW
+    displacement_A: 0.01
+    gamma_only_pilot: true
+  outputs:
+  - phonons.json
+  - phonon_dispersion.png
+  validation:
+  - supercell convergence assessed
+  - imaginary modes distinguished from numerical noise
+  execution: planned
+  review_gate: Full phonon dispersions may exceed laptop limits; approve the supercell
+    and sampling strategy.
+- id: correlation_sensitivity
+  title: Test correlation treatments
+  purpose: Quantify whether PBE conclusions depend on DFT+U or a higher-level functional.
+  backend: GPAW + ASE
+  dependencies:
+  - production_ground_state
+  parameters:
+    methods:
+    - PBE
+    - DFT+U scan
+    U_eV: REVIEW
+    double_counting: document
+  outputs:
+  - correlation_scan.csv
+  - correlation_comparison.png
+  validation:
+  - U values sourced or calculated
+  - no single fitted U presented as universal
+  execution: planned
+  review_gate: Hubbard U cannot be inferred from the structure file and requires scientific
+    approval.
+install_hint: 'pip install ''quantumforge-laptop[atoms]''  # add GPAW separately or
+  use the perovskite/magnetism extra'
+output_directory: examples/generated/SrTiO3-study

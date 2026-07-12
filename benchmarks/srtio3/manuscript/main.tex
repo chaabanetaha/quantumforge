@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,siunitx,hyperref}
+\title{How Far Can Laptop-Scale Open-Source DFT Go?\\A Reproducible SrTiO$_3$ Benchmark with QuantumForge}
+\author{Taha Chaabane et al.}
+\date{Draft -- results incomplete}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce a reproducible, laptop-first benchmark for cubic SrTiO$_3$ using QuantumForge, ASE, and GPAW. The study separates installation pilots from converged predictions and evaluates the accuracy--cost trade-off of localized-orbital, finite-difference, and plane-wave PAW calculations. This draft reports only the validated execution pilot; converged structural and electronic results will be inserted after completion of the predefined convergence gates.
+\end{abstract}
+
+\section{Introduction}
+SrTiO$_3$ is a model oxide perovskite whose equilibrium structure and indirect $R\rightarrow\Gamma$ band gap provide demanding tests of exchange--correlation approximations. The scientific objective is not simply to repeat a published PBE calculation, but to quantify what accuracy is achievable under laptop memory and time limits while preserving full provenance.
+
+\section{Methods}
+Cubic SrTiO$_3$ was represented by the five-atom $Pm\bar{3}m$ cell. Calculations use the PAW method as implemented in GPAW through ASE. We evaluate LDA, PBE, PBEsol, SCAN, and selected $+U$ variants where supported. Basis/grid or plane-wave cutoff, $k$-point density, and smearing are converged independently according to the repository protocol.
+
+\section{Pilot validation}
+The installation pilot used PBE, an LCAO single-zeta subset of the distributed DZP basis, a $2\times2\times2$ mesh, and $a=\SI{3.905}{\angstrom}$. It completed in approximately \SI{5.93}{s} with \SI{153.5}{MB} peak resident memory. The resulting indirect gap, \SI{1.053}{eV}, is explicitly classified as underconverged and is not used as a prediction.
+
+\section{Results}
+\subsection{Convergence and cost}
+% Insert cutoff/grid, k-point, basis, runtime, and memory convergence figures.
+
+\subsection{Equation of state}
+% Insert Birch--Murnaghan and Vinet fits.
+
+\subsection{Band structure and density of states}
+% Insert converged band structures and PDOS.
+
+\begin{table}[h]
+\centering
+\caption{Reference values and placeholders for converged QuantumForge results.}
+\begin{tabular}{lrrrr}
+\toprule
+Method & $a_0$ (\AA) & $B_0$ (GPa) & $E_g^{R\to\Gamma}$ (eV) & $E_g^{\Gamma\to\Gamma}$ (eV)\\
+\midrule
+QuantumForge PBE & -- & -- & -- & --\\
+PBE96 literature & 3.938 & 167 & 1.81 & 2.18\\
+PBEsol literature & 3.896 & 185 & 1.83 & 2.19\\
+SCAN literature & 3.901 & 192 & 2.26 & 2.64\\
+HSE06 literature & 3.896 & 191 & 3.35 & 3.73\\
+Experiment & 3.905 & 179 & 3.25 & 3.75\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+The final discussion will distinguish numerical convergence error, PAW-dataset differences, functional error, finite-temperature effects, and differences between the GPAW and VASP implementations.
+
+\section{Data and software availability}
+All scripts, raw logs, parameter files, checksums, and analysis code are distributed with the QuantumForge benchmark bundle under an open-source license.
+
+\begin{thebibliography}{9}
+\bibitem{Begum2019}
+V. Begum, M. E. Gruner, and R. Pentcheva,
+``Role of the exchange-correlation functional on the structural, electronic and optical properties of cubic and tetragonal SrTiO$_3$ including many-body effects,''
+\emph{Physical Review Materials} \textbf{3}, 065004 (2019).
+\end{thebibliography}
+\end{document}

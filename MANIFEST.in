@@ -1,0 +1,30 @@
+include README.md
+include CHANGELOG.md
+include RELEASE_NOTES.md
+include ROADMAP.md
+include CITATION.cff
+include LICENSE
+include AUTHORS.md
+include MAINTAINERS.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include GOVERNANCE.md
+include SECURITY.md
+include SUPPORT.md
+include THIRD_PARTY.md
+include SOURCES.md
+include VALIDATION.md
+include FOUNDATION_REPORT.md
+include PUBLIC_REPO_STATUS.md
+include mkdocs.yml
+include requirements*.txt
+include constraints.txt
+recursive-include docs *.md *.png
+recursive-include examples *.yaml *.yml *.cif *.xyz *.json *.md *.py
+recursive-include scripts *.py *.sh *.ps1
+recursive-include benchmarks *.md *.json *.csv *.cif *.png *.tex *.yml *.yaml *.sh *.txt
+recursive-include .github *.yml *.yaml *.md
+recursive-include tests *.py
+prune site
+prune runs
+prune .quantumforge

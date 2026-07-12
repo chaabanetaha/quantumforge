@@ -1,0 +1,6 @@
+r_min: 0.8
+r_max: 5.5
+r_points: 32
+grid_points: 300
+x_extent: 13.0
+softening: 0.7
