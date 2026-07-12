@@ -3,8 +3,12 @@ from __future__ import annotations
 import json
 import os
 import platform
-import resource
 import time
+
+try:
+    import resource
+except ImportError:  # Windows
+    resource = None
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -156,8 +160,15 @@ def run_srtio3(
     indirect_gap, vbm, cbm = bandgap(calc, direct=False, output=None)
     direct_gap, direct_vbm, direct_cbm = bandgap(calc, direct=True, output=None)
 
-    max_rss_raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    max_rss_mb = max_rss_raw / 1024.0 if platform.system() != "Darwin" else max_rss_raw / (1024.0**2)
+    if resource is None:
+        max_rss_mb = None
+    else:
+        max_rss_raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        max_rss_mb = (
+            max_rss_raw / (1024.0**2)
+            if platform.system() == "Darwin"
+            else max_rss_raw / 1024.0
+        )
 
     result = {
         "status": "computed",
