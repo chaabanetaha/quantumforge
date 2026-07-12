@@ -1,0 +1,15 @@
+{
+  "citation": "L. M. Sandratskii and E. Sasioglu, Phys. Rev. B 74, 214422 (2006)",
+  "doi": "10.1103/PhysRevB.74.214422",
+  "a_bohr": 7.039,
+  "a_A": 3.7248783875462164,
+  "c_over_a": 1.534,
+  "c_A": 5.713963446495896,
+  "mn_moment_muB": 3.32,
+  "as_moment_muB": -0.1,
+  "measured_moment_muB_formula": 3.4,
+  "alpha_mfa_tc_K": 711.0,
+  "alpha_rpa_tc_K": 574.0,
+  "alpha_beta_transition_K": 313.0,
+  "paper_scope_note": "The paper also demonstrates quantitative limits of a rigid Heisenberg description because induced As moments change nonlinearly with Mn spin configuration."
+}

@@ -11,6 +11,7 @@ nav:
   - Material Studio: MATERIAL_STUDIO.md
   - Backend preflight: BACKEND_PREFLIGHT.md
   - Benchmark policy: BENCHMARK_POLICY.md
+  - MnAs use case: USE_CASE_MNAS.md
   - Releasing: RELEASING.md
   - Publishing checklist: PUBLISHING_CHECKLIST.md
 theme:

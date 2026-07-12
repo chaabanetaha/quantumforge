@@ -12,3 +12,5 @@ QuantumForge is an open-source, laptop-first computational physics platform cent
 - [Material Studio](MATERIAL_STUDIO.md)
 - [Study planner](STUDY_PLANNER.md)
 - [Backend preflight](BACKEND_PREFLIGHT.md)
+
+- [MnAs paper-reproduction use case](USE_CASE_MNAS.md)

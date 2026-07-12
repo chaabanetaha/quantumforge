@@ -1,0 +1,36 @@
+{
+  "structure": "alpha-MnAs NiAs P63/mmc",
+  "pattern": "fm",
+  "a_A": 3.724,
+  "c_A": 5.713,
+  "basis": "sz(dzp)",
+  "h_A": 0.3,
+  "kmesh": [
+    4,
+    4,
+    3
+  ],
+  "nbands": 32,
+  "xc": "PBE",
+  "energy_eV_cell": -26.127827369563963,
+  "energy_eV_formula": -13.063913684781982,
+  "atomic_moments_muB": [
+    3.454634709011468,
+    3.4544982873271888,
+    -0.11669976223711159,
+    -0.11669976223710367
+  ],
+  "integrated_atomic_moment_sum_muB_cell": 6.675733471864442,
+  "total_moment_muB_cell": 7.0396143908325,
+  "total_moment_muB_formula": 3.51980719541625,
+  "fermi_levels_eV": [
+    8.417124582036257
+  ],
+  "wall_s": 17.854811902000165,
+  "max_rss_mb": 154.89453125,
+  "software": {
+    "gpaw": "26.7.0",
+    "ase": "3.29.0",
+    "python": "3.13.5"
+  }
+}

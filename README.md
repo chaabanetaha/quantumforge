@@ -1,13 +1,8 @@
 <p align="center">
   <img src="docs/assets/quantumforge_pixel_logo.png" alt="QuantumForge logo" width="220">
 </p>
-<p align="center">
-  <a href="https://github.com/chaabanetaha/quantumforge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chaabanetaha/quantumforge/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/chaabanetaha/quantumforge/blob/main/LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg"></a>
-  <a href="https://github.com/chaabanetaha/quantumforge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/release-v1.0.0-cyan.svg"></a>
-</p>
 
-# QuantumForge 1.0
+# QuantumForge 1.1
 
 **Open-source, laptop-first computational physics with explicit scientific provenance.**
 
@@ -15,7 +10,7 @@ QuantumForge helps students and researchers move from a structure or model to a 
 
 > QuantumForge does not turn every input into a trustworthy prediction automatically. It makes assumptions, limitations, review gates, convergence evidence, and result origin visible.
 
-## What is stable in 1.0
+## What is stable in 1.1
 
 - Fourteen built-in teaching and reduced-model solvers.
 - CIF, POSCAR, VASP, XYZ, and optional ASE structure parsing.
@@ -26,6 +21,7 @@ QuantumForge helps students and researchers move from a structure or model to a 
 - SQLite project, review, and durable workflow databases.
 - Restartable local dependency-ordered workflows for built-in methods.
 - Frozen validation specifications for H2O, Si, Fe, SrTiO3, and MnAs.
+- Reproducible MnAs paper-study workflow with benchmark table, raw data, figures, and explicit claim boundaries.
 - Environment diagnostics and backend capability preflight.
 
 ## Installation
@@ -99,7 +95,13 @@ qforge verify-run runs/<RUN_ID>
 qforge env-export -o quantumforge-environment.json
 ```
 
-List the v1.0 scientific validation registry:
+Run the MnAs student paper-reproduction case study:
+
+```bash
+qforge benchmark-mnas-case-study --profile standard --seed 43
+```
+
+List the scientific validation registry:
 
 ```bash
 qforge benchmarks-list
@@ -136,9 +138,6 @@ External backend tasks are blocked unless the required capability passes preflig
 
 ## Public development
 
-Repository: `https://github.com/chaabanetaha/quantumforge`
-
-
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - Scientific-output changes must include benchmark evidence and explicit result classification.
 - Report security issues according to [SECURITY.md](SECURITY.md).
@@ -152,3 +151,7 @@ Use the metadata in [CITATION.cff](CITATION.cff). Archive releases should receiv
 ## License
 
 QuantumForge is released under the GNU General Public License v3.0 or later. Optional scientific backends retain their own licenses and are not bundled unless explicitly stated.
+
+## Independent project name
+
+QuantumForge Laptop is an independent computational-physics project and is not affiliated with other software projects using the QuantumForge name. The Python distribution name is `quantumforge-laptop` and the command-line entry point is `qforge`.

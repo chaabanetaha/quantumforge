@@ -316,6 +316,34 @@ def benchmark_mnas_spin_lattice(
     ui.success("Spin–lattice benchmark completed", details={"Output": output})
 
 
+@app.command("benchmark-mnas-case-study")
+def benchmark_mnas_case_study(
+    profile: str = typer.Option("standard", help="pilot, standard, or publication"),
+    seed: int = typer.Option(43, help="Random seed"),
+    schedule: str = typer.Option("heating", help="heating or cooling"),
+    output: Path = typer.Option(Path("runs/mnas-case-study"), help="Output directory"),
+) -> None:
+    """Run the student-facing MnAs paper-reproduction case study."""
+    from quantumforge.benchmarks.mnas_case_study import write_case_study
+
+    ui.mapping(
+        "MnAs paper-reproduction case study",
+        {"Profile": profile, "Schedule": schedule, "Seed": seed, "Output": output},
+    )
+    with ui.status("Running the coupled spin-structure benchmark"):
+        summary = write_case_study(output, profile=profile, seed=seed, schedule=schedule)
+    ui.mapping(
+        "Case-study result",
+        {
+            "Phase crossing (K)": summary["spin_lattice_summary"]["phase_fraction_crossing_K"],
+            "Paper transition T1 (K)": summary["paper_reference"]["alpha_beta_transition_K"],
+            "Result class": "calibrated_reduced_model",
+            "Benchmark table": output / "benchmark_table.csv",
+        },
+    )
+    ui.success("MnAs case study completed", details={"Output": output})
+
+
 @app.command("study")
 def study_material(
     material: Path = typer.Argument(..., exists=True, dir_okay=False, readable=True, help="CIF, POSCAR, XYZ, or any ASE-readable structure"),

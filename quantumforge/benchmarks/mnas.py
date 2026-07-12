@@ -3,8 +3,12 @@ from __future__ import annotations
 import json
 import os
 import platform
-import resource
 import time
+
+try:
+    import resource
+except ImportError:  # Windows
+    resource = None
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -131,7 +135,7 @@ def run_dft(profile_name: str, output: Path) -> dict[str, Any]:
         "total_moment_muB_formula": float(calc.get_magnetic_moment()) / 2.0,
         "fermi_levels_eV": fermi,
         "wall_s": wall,
-        "max_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0,
+        "max_rss_mb": None if resource is None else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0,
         "software": {"gpaw": gpaw.__version__, "ase": ase.__version__, "python": platform.python_version()},
         "warning": profile.description,
     }

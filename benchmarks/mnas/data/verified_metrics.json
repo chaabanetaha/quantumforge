@@ -1,0 +1,23 @@
+{
+  "alpha_mn_moment_muB": 3.4546,
+  "alpha_as_moment_muB": -0.1167,
+  "alpha_total_muB_formula": 3.5198,
+  "beta_fm_minus_alpha_fm_meV_formula": 118.76663899498041,
+  "beta_afm_minus_alpha_fm_meV_formula": -17.07575428081398,
+  "beta_afm_minus_beta_fm_meV_cell": -543.3695731031776,
+  "L6_heating_crossing_K": 318.41522596299666,
+  "L5_heating_crossing_K": 312.4274047186933,
+  "L5_cooling_crossing_K": 345.0,
+  "hysteresis_indicator_K": 32.57259528130669,
+  "proposal_means_K": {
+    "cartesian": {
+      "mean": 303.3201505072739,
+      "std": 10.105693646144463
+    },
+    "spherical": {
+      "mean": 307.00843536994853,
+      "std": 4.401961513413745
+    }
+  },
+  "bias_slope_K_per_meV": -7.5174524982725055
+}

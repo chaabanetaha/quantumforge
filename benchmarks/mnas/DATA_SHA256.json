@@ -1,0 +1,14 @@
+{
+  "L5_cooling.json": "95db24623ae778db33469ff32654f9ec1b25f0e9bca60512de3c9833b97649f1",
+  "L5_heating.json": "44c2e4cb1ba4e7c4d9b4b8ce15d2e13a08bd867ec2894b492e26f86d5131e27d",
+  "L6_heating.json": "58470fe4abb9e7f73311b63bd8ba54e75396dac0a1a4d74f8db400246041c85a",
+  "alpha_fm.json": "cf60620e0144fe3be46971f934f1b75a8cd08a6f74a8d0cf2ced6fd5d2139f4e",
+  "benchmark_table.csv": "7cbffde79a54da691973b4a9f787d728d86af57d4ecb89961479374f940be8b5",
+  "paper_reference.json": "0fb199c70ee6255970064695073e426012da809d2ddb40af47deb499cc22496f",
+  "parameter_sensitivity.csv": "089d05fa947f464543898e05cbe6571487c7dc3942785eb2f105f21090f6ac98",
+  "proposal_replica_comparison.csv": "337e981172cd305f1d8acab2678255f054347a4ea8094f6265e04986019ee817",
+  "spin_dos_pdos.csv": "717e08c71779704bbaca1eac9c907d7730a1ba9c43f5ca6ec33587c9619efdc4",
+  "spin_lattice_standard_seed43.json": "b440703e5bfb4388ef0f2927e901b778769d45d3e216a5a77d61329682ad86c5",
+  "spin_lattice_summary.csv": "8e5ae751c409778d2cd69811ed39936eb93ed477e932e78c729ac30f8cc15474",
+  "verified_metrics.json": "b1eef9d1ecde6a469a60e4c09ac94e9b088740f7f64836a012b652eaf8e7f9f0"
+}

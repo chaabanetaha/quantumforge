@@ -21,5 +21,5 @@ def test_verify_run_detects_tampering(tmp_path: Path):
 def test_environment_export_is_hashed(tmp_path: Path):
     path = export_environment(tmp_path / "environment.json")
     payload = json.loads(path.read_text(encoding="utf-8"))
-    assert payload["quantumforge_version"] == "1.0.0"
+    assert payload["quantumforge_version"] == "1.1.0"
     assert len(payload["record_sha256"]) == 64

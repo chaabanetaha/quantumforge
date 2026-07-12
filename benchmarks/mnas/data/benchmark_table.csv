@@ -1,0 +1,7 @@
+observable,paper_reference,quantumforge_result,unit,result_class,absolute_difference,relative_difference_percent
+Lattice a,3.7248783875462164,3.724,A,archived backend checkpoint,-0.0008783875462161639,-0.02358164360890199
+Lattice c,5.713963446495896,5.713,A,archived backend checkpoint,-0.0009634464958958588,-0.016861264600610895
+Mn local moment,3.32,3.4546,mu_B,archived backend checkpoint,0.13460000000000027,4.054216867469888
+As induced moment,-0.1,-0.1167,mu_B,archived backend checkpoint,-0.016699999999999993,16.699999999999992
+Total moment / formula unit,3.4,3.5198,mu_B/f.u.,archived backend checkpoint,0.11980000000000013,3.52352941176471
+alpha-beta transition indicator,313.0,318.41522596299666,K,calibrated reduced model,5.415225962996658,1.7301041415324785

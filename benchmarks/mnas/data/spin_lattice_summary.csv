@@ -1,0 +1,5 @@
+run,sites,phase_crossing_K,runtime_s,proposal_mode
+L=4 heating,48,317.43243243243245,5.01519087700035,spherical
+L=5 heating,100,312.4274047186933,5.436934544999531,spherical
+L=6 heating,144,318.41522596299666,6.3406523169996944,spherical
+L=5 cooling,100,345.0,5.244495291000021,spherical
