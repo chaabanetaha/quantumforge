@@ -1,6 +1,11 @@
 <p align="center">
   <img src="docs/assets/quantumforge_pixel_logo.png" alt="QuantumForge logo" width="220">
 </p>
+<p align="center">
+  <a href="https://github.com/chaabanetaha/quantumforge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chaabanetaha/quantumforge/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chaabanetaha/quantumforge/blob/main/LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg"></a>
+  <a href="https://github.com/chaabanetaha/quantumforge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/release-v1.0.0-cyan.svg"></a>
+</p>
 
 # QuantumForge 1.0
 
@@ -130,6 +135,9 @@ External backend tasks are blocked unless the required capability passes preflig
 **Optional backends:** GPAW/ASE, PySCF, AkaiKKR, and TRIQS. Availability does not imply scientific readiness; `qforge doctor` checks usable capabilities.
 
 ## Public development
+
+Repository: `https://github.com/chaabanetaha/quantumforge`
+
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - Scientific-output changes must include benchmark evidence and explicit result classification.

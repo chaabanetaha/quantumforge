@@ -42,6 +42,12 @@ dev = ["pytest>=8.0,<10", "ruff>=0.9,<1", "build>=1.2,<2", "twine>=5,<7"]
 docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
 diagnostics = []
 
+[project.urls]
+Homepage = "https://github.com/chaabanetaha/quantumforge"
+Repository = "https://github.com/chaabanetaha/quantumforge"
+Issues = "https://github.com/chaabanetaha/quantumforge/issues"
+Changelog = "https://github.com/chaabanetaha/quantumforge/blob/main/CHANGELOG.md"
+
 [project.scripts]
 qforge = "quantumforge.cli:app"
 qforge-ui = "quantumforge.launcher:main"

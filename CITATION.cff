@@ -9,3 +9,6 @@ version: 1.0.0
 date-released: 2026-07-12
 license: GPL-3.0-or-later
 abstract: "An open-source laptop-first computational physics and materials-science platform with durable workflows, explicit scientific classifications, auditable provenance, and optional research backends."
+
+repository-code: "https://github.com/chaabanetaha/quantumforge"
+url: "https://github.com/chaabanetaha/quantumforge"
