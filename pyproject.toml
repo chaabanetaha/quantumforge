@@ -38,7 +38,7 @@ chemistry = ["pyscf>=2.8,<4"]
 atoms = ["ase>=3.23,<4"]
 perovskite = ["ase>=3.29,<4", "gpaw>=26.7,<27"]
 magnetism = ["ase>=3.29,<4", "gpaw>=26.7,<27"]
-dev = ["pytest>=8.0,<10", "ruff>=0.9,<1", "build>=1.2,<2", "twine>=5,<7"]
+dev = ["pytest>=8.0,<10", "ruff>=0.9,<1", "build>=1.2,<2", "twine>=5,<8"]
 docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
 diagnostics = []
 
